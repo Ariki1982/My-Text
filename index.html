@@ -46,7 +46,7 @@ button{font-family:inherit}
 .dates{margin:12px auto 0;padding:10px 16px;max-width:460px}
 .hjr{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(1rem,4.3vw,1.18rem)}
 .hjr .ic{width:18px;height:18px;opacity:.9}
-.dates span{display:block;margin-top:2px;font-size:clamp(.82rem,3.4vw,.94rem);opacity:.85}
+.dates>span{display:block;margin-top:2px;font-size:clamp(.82rem,3.4vw,.94rem);opacity:.85}
 .streak{margin:10px auto 0;padding:14px 14px 12px;max-width:460px;cursor:pointer;text-align:start}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sl{display:flex;align-items:center;gap:10px}
@@ -145,6 +145,31 @@ body.sc .up{opacity:1;pointer-events:auto}
 .hx{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;overflow:hidden;pointer-events:none}
 .rr select{font:inherit;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rr input[type=range]{width:150px;accent-color:var(--acc)}
+.pry{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);cursor:pointer}
+.pn{font-size:.8rem;font-weight:700;margin-bottom:8px;opacity:.95}
+.pr{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.pr div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px}
+.pr small{font-size:.64rem;opacity:.85}
+.pr b{font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr b i{font-style:normal;font-size:.56rem;opacity:.8;margin-inline-start:2px}
+.pr .nx{background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.pr .sr{opacity:.7}
+.pe{margin-top:8px;padding:8px 18px;border-radius:12px;border:0;background:rgba(255,255,255,.26);color:#fff;font:700 .85rem Cairo;cursor:pointer}
+.hub{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);cursor:pointer;font-family:inherit}
+.hub .hi{width:40px;height:40px;border-radius:12px;background:var(--card);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hub b{display:block;font-size:.95rem}
+.hub small{color:var(--mut);font-size:.75rem}
+.adj{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.adj label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.72rem;color:var(--mut)}
+.adj input,.rr input[type=number]{font:inherit;text-align:center;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.adj input{width:100%}
+.rr input[type=number]{width:84px}
+.tr{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid var(--line);font-weight:600}
+.tr i{font-style:normal;font-size:.7rem;color:var(--mut);margin-inline-start:3px}
+.pbtn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+#bt{width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.rr.sub{border-bottom:0;padding-top:0;font-size:.85rem;color:var(--mut)}
+.rr.sub small{flex:1;text-align:end}
 @media(min-width:900px){.wrap,.hin{max-width:780px}.t{font-size:calc(var(--fs)*1.6rem)}.clock{font-size:5rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -164,6 +189,9 @@ body.sc .up{opacity:1;pointer-events:auto}
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
 </defs></svg>
 <div class="mini"><b id="mt"></b><span class="mc" id="mc"></span></div>
@@ -175,7 +203,7 @@ body.sc .up{opacity:1;pointer-events:auto}
   <div class="bsm"><i></i><span>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><i></i></div>
   <div class="gr" id="gr"></div>
   <div class="clock" id="clk"></div>
-  <div class="glass dates"><div class="hjr"><svg class="ic"><use href="#i-moon"/></svg><b id="hj"></b></div><span id="gg"></span></div>
+  <div class="glass dates"><div class="hjr"><svg class="ic"><use href="#i-moon"/></svg><b id="hj"></b></div><span id="gg"></span><div class="pry" id="pry"></div></div>
   <div class="glass streak" id="stk"></div>
 </div></header>
 <div class="wrap">
@@ -243,6 +271,7 @@ function tick(){try{
   const g=G.find(x=>h>=x[0]&&h<x[1]);
   document.documentElement.style.setProperty('--hg','linear-gradient(160deg,'+g[2]+','+g[3]+')');
   $('#gr').textContent=h<5||h>=20?'ليلة طيبة':h<12?'صباح الخير':h<18?'طاب يومك':'مساء الخير';
+  try{ptTick()}catch(e){}
 }catch(e){}}
 tick();setInterval(tick,1000);
 
@@ -444,7 +473,7 @@ const R=[
 {id:'e',n:'أذكار المساء',re:/مساء|evening/i},
 {id:'s',n:'أذكار النوم',re:/نوم|sleep/i}
 ];
-const RD={m:{on:true,t:'05:30'},e:{on:true,t:'17:00'},s:{on:true,t:'22:00'}};
+const RD={m:{on:true,t:'05:30',rel:'fajr',off:20},e:{on:true,t:'17:00',rel:'asr',off:20},s:{on:true,t:'22:00',rel:'isha',off:60}};
 function getRem(){const s=S.get('adhkar:rem',{})||{},o={};R.forEach(r=>{o[r.id]=Object.assign({},RD[r.id],s[r.id]||{})});return o}
 function docIdx(r){return docs.findIndex(d=>r.re.test(d.title+' '+d.slug))}
 function notify(r,i){
@@ -470,7 +499,7 @@ function check(){
     const rm=getRem(),fired=S.get('adhkar:remfired',{})||{},now=new Date(),nm=now.getHours()*60+now.getMinutes();
     R.forEach(r=>{
       const c=rm[r.id];if(!c.on)return;
-      const p=c.t.split(':'),tm=(+p[0])*60+(+p[1]);
+      const tm=effMin(r,c);
       if((nm-tm+1440)%1440>=240)return;
       const b=new Date(now);if(nm<tm)b.setDate(b.getDate()-1);
       const k=keyOf(b);
@@ -482,39 +511,10 @@ function check(){
     });
   }catch(e){}
 }
-function buildIcs(){
-  const rm=getRem(),now=new Date(),pad=n=>String(n).padStart(2,'0');
-  const f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
-  const base=location.origin+location.pathname;
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adhkar//AR//EN','CALSCALE:GREGORIAN'];
-  R.forEach(r=>{
-    const c=rm[r.id];if(!c.on)return;
-    const p=c.t.split(':'),s=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+p[0],+p[1]),e=new Date(s.getTime()+600000),i=docIdx(r);
-    L.push('BEGIN:VEVENT','UID:adhkar-'+r.id+'@'+location.hostname,'DTSTAMP:'+f(now),'DTSTART:'+f(s),'DTEND:'+f(e),'RRULE:FREQ=DAILY',
-      'SUMMARY:🔔 '+r.n,'DESCRIPTION:حان وقت '+r.n+'\\n'+base+(i>=0?'#'+docs[i].slug:''),
-      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+r.n,'TRIGGER:PT0M','END:VALARM','END:VEVENT');
-  });
-  L.push('END:VCALENDAR');return L.join('\r\n');
-}
 function dlIcs(){
   const blob=new Blob([buildIcs()],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='adhkar-reminders.ics';document.body.append(a);a.click();
   setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},15000);
-}
-function openRem(){
-  const rm=getRem(),ov=$('#ov'),ns='Notification' in window?Notification.permission:'na';
-  const tx=ns==='granted'?'✅ إشعارات الجهاز مفعّلة':ns==='denied'?'⛔ الإشعارات محجوبة من إعدادات الجهاز':ns==='na'?'ℹ️ إشعارات الجهاز تعمل بعد تثبيت التطبيق على الشاشة الرئيسية':'🔕 إشعارات الجهاز غير مفعّلة بعد';
-  ov.innerHTML='<div class="sheet"><h3><span>🔔 تنبيهات الأذكار</span><button class="x">'+ic('x')+'</button></h3>'
-   +'<div class="goal">'+tx+'</div>'+(ns==='default'?'<button class="pbtn" id="rq">تفعيل إشعارات الجهاز</button>':'')
-   +R.map(r=>'<div class="rr"><label><input type="checkbox" data-id="'+r.id+'"'+(rm[r.id].on?' checked':'')+'> '+r.n+'</label><input type="time" data-t="'+r.id+'" value="'+rm[r.id].t+'"></div>').join('')
-   +'<button class="pbtn" id="rtest">'+ic('bell')+' تجربة تنبيه الآن</button><button class="pbtn" id="rics">'+ic('cal')+' إضافة للتقويم (ينبّهك والتطبيق مغلق)</button>'
-   +'<div class="goal" style="margin-top:14px">التنبيه داخل التطبيق يظهر عند فتحه أو وهو مفتوح في الوقت المحدد. أما التنبيه والتطبيق مغلق فيحتاج إضافة الأوقات إلى تقويم الجوال.</div></div>';
-  ov.classList.add('show');
-  const save=()=>{const o={};ov.querySelectorAll('[data-id]').forEach(c=>{const id=c.dataset.id,t=ov.querySelector('[data-t="'+id+'"]').value||RD[id].t;o[id]={on:c.checked,t}});S.set('adhkar:rem',o);S.set('adhkar:remfired',{})};
-  ov.querySelectorAll('input').forEach(i=>i.onchange=()=>{save();check()});
-  const rq=ov.querySelector('#rq');if(rq)rq.onclick=()=>{try{Notification.requestPermission().then(openRem)}catch(e){}};
-  ov.querySelector('#rtest').onclick=()=>{ov.classList.remove('show');fire(R[0],docIdx(R[0]))};
-  ov.querySelector('#rics').onclick=dlIcs;
 }
 $('#bl').onclick=openRem;
 setInterval(check,30000);
@@ -578,9 +578,243 @@ function openSet(){
   ov.querySelector('#fd').onclick=()=>{save();fb('done')};
   ov.querySelector('#ff').onclick=()=>{save();fb('fin')};
 }
-try{$('#bs').onclick=openSet}catch(e){}
+try{$('#bs').onclick=openHub}catch(e){}
+const D2R=Math.PI/180,R2D=180/Math.PI;
+const fa=a=>((a%360)+360)%360,fh=h=>((h%24)+24)%24;
+const dsin=x=>Math.sin(x*D2R),dcos=x=>Math.cos(x*D2R),dtan=x=>Math.tan(x*D2R);
+const darcsin=x=>Math.asin(x)*R2D,darccos=x=>Math.acos(x)*R2D,darctan=x=>Math.atan(x)*R2D,darctan2=(y,x)=>Math.atan2(y,x)*R2D;
+const METHODS={
+  umm:{n:'أم القرى (مكة المكرمة)',fajr:18.5,ishaMin:90,ishaRam:120},
+  mwl:{n:'رابطة العالم الإسلامي',fajr:18,isha:17},
+  egypt:{n:'الهيئة المصرية العامة للمساحة',fajr:19.5,isha:17.5},
+  karachi:{n:'جامعة العلوم الإسلامية - كراتشي',fajr:18,isha:18},
+  isna:{n:'أمريكا الشمالية (ISNA)',fajr:15,isha:15},
+  kuwait:{n:'الكويت',fajr:18,isha:17.5},
+  dubai:{n:'الإمارات العربية المتحدة',fajr:18.2,isha:18.2,adj:{sunrise:-3,dhuhr:3,asr:3,maghrib:3}},
+  qatar:{n:'قطر',fajr:18,ishaMin:90}
+};
+function julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPosition(jd){const D=jd-2451545.0,g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),L=fa(q+1.915*dsin(g)+0.020*dsin(2*g)),e=23.439-0.00000036*D,RA=darctan2(dcos(e)*dsin(L),dcos(L))/15,dec=darcsin(dsin(e)*dsin(L));return{dec,eqt:q/15-fh(RA)}}
+function solve(y,m,d,lat,lng,tz,M,asrF,ram){
+  const jd=julian(y,m+1,d)-lng/360;
+  const mid=t=>fh(12-sunPosition(jd+t).eqt);
+  const ang=(a,t,ccw)=>{const dc=sunPosition(jd+t).dec,x=(-dsin(a)-dsin(dc)*dsin(lat))/(dcos(dc)*dcos(lat));if(x<-1||x>1)return NaN;const v=darccos(x)/15;return mid(t)+(ccw?-v:v)};
+  const asr=(f,t)=>{const dc=sunPosition(jd+t).dec;return ang(-darctan(1/(f+dtan(Math.abs(lat-dc)))),t,false)};
+  const g={fajr:5,sunrise:6,dhuhr:12,asr:13,sunset:18,isha:18};let r;
+  for(let i=0;i<2;i++){
+    r={fajr:ang(M.fajr,g.fajr/24,true),sunrise:ang(0.833,g.sunrise/24,true),dhuhr:mid(g.dhuhr/24),asr:asr(asrF,g.asr/24),sunset:ang(0.833,g.sunset/24,false),isha:M.ishaMin?NaN:ang(M.isha,g.isha/24,false)};
+    Object.keys(r).forEach(k=>{if(!isNaN(r[k]))g[k]=r[k]});
+  }
+  const adj=tz-lng/15;
+  Object.keys(r).forEach(k=>{r[k]+=adj});
+  r.maghrib=r.sunset;
+  if(M.ishaMin)r.isha=r.maghrib+((ram&&M.ishaRam)?M.ishaRam:M.ishaMin)/60;
+  if(isNaN(r.sunrise)||isNaN(r.sunset))return null;
+  const night=fh(r.sunrise-r.sunset);
+  if(isNaN(r.fajr)||fh(r.sunrise-r.fajr)>night*M.fajr/60)r.fajr=r.sunrise-night*M.fajr/60;
+  if(!M.ishaMin&&(isNaN(r.isha)||fh(r.isha-r.sunset)>night*M.isha/60))r.isha=r.sunset+night*M.isha/60;
+  return r;
+}
+
+const CITIES=[
+['مكة المكرمة',21.3891,39.8579,'Asia/Riyadh'],['المدينة المنورة',24.4686,39.6142,'Asia/Riyadh'],['الرياض',24.7136,46.6753,'Asia/Riyadh'],['جدة',21.4858,39.1925,'Asia/Riyadh'],['الدمام',26.4207,50.0888,'Asia/Riyadh'],['الطائف',21.2703,40.4158,'Asia/Riyadh'],['أبها',18.2164,42.5053,'Asia/Riyadh'],['خميس مشيط',18.3093,42.7333,'Asia/Riyadh'],['محايل عسير',18.5167,42.05,'Asia/Riyadh'],['جازان',16.8892,42.5611,'Asia/Riyadh'],['نجران',17.4933,44.1277,'Asia/Riyadh'],['تبوك',28.3838,36.5662,'Asia/Riyadh'],['حائل',27.5114,41.7208,'Asia/Riyadh'],['بريدة',26.326,43.975,'Asia/Riyadh'],['الأحساء',25.3648,49.5872,'Asia/Riyadh'],['ينبع',24.0895,38.0618,'Asia/Riyadh'],
+['دبي',25.2048,55.2708,'Asia/Dubai'],['أبوظبي',24.4539,54.3773,'Asia/Dubai'],['الدوحة',25.2854,51.531,'Asia/Qatar'],['الكويت',29.3759,47.9774,'Asia/Kuwait'],['المنامة',26.2285,50.586,'Asia/Bahrain'],['مسقط',23.588,58.3829,'Asia/Muscat'],['صنعاء',15.3694,44.191,'Asia/Aden'],['القاهرة',30.0444,31.2357,'Africa/Cairo'],['عمّان',31.9454,35.9284,'Asia/Amman'],['بغداد',33.3152,44.3661,'Asia/Baghdad'],['دمشق',33.5138,36.2765,'Asia/Damascus'],['بيروت',33.8938,35.5018,'Asia/Beirut'],['القدس',31.7683,35.2137,'Asia/Jerusalem'],['الخرطوم',15.5007,32.5599,'Africa/Khartoum'],['طرابلس',32.8872,13.1913,'Africa/Tripoli'],['تونس',36.8065,10.1815,'Africa/Tunis'],['الجزائر',36.7538,3.0588,'Africa/Algiers'],['الدار البيضاء',33.5731,-7.5898,'Africa/Casablanca'],['إسطنبول',41.0082,28.9784,'Europe/Istanbul'],['لندن',51.5072,-0.1276,'Europe/London'],['باريس',48.8566,2.3522,'Europe/Paris'],['نيويورك',40.7128,-74.006,'America/New_York'],['كوالالمبور',3.139,101.6869,'Asia/Kuala_Lumpur'],['جاكرتا',-6.2088,106.8456,'Asia/Jakarta'],['كراتشي',24.8607,67.0011,'Asia/Karachi']];
+const ADJ=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+var PT=null,locErr=0,locBusy=false;
+function defMethod(){let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(/Riyadh|Aden|Bahrain/.test(z))return'umm';if(/Cairo|Khartoum|Tripoli/.test(z))return'egypt';if(/Dubai|Muscat/.test(z))return'dubai';
+  if(/Kuwait/.test(z))return'kuwait';if(/Qatar/.test(z))return'qatar';if(/Karachi|Kolkata|Dhaka/.test(z))return'karachi';if(/^America\//.test(z))return'isna';return'mwl'}
+function ptCfg(){const s=S.get('adhkar:pt',{})||{},o=Object.assign({mode:'auto',city:'',method:defMethod(),asr:1},s);
+  o.adj=Object.assign({fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},s.adj||{});if(!METHODS[o.method])o.method='mwl';return o}
+function dist(a,b){const dl=(b.lat-a.lat)*D2R,dg=(b.lng-a.lng)*D2R,x=Math.pow(Math.sin(dl/2),2)+Math.cos(a.lat*D2R)*Math.cos(b.lat*D2R)*Math.pow(Math.sin(dg/2),2);return 12742*Math.asin(Math.sqrt(x))}
+function nearName(p){let b=null,bd=1e9;CITIES.forEach(c=>{const d=dist(p,{lat:c[1],lng:c[2]});if(d<bd){bd=d;b=c}});return b&&bd<60?'قرب '+b[0]:'موقعك الحالي'}
+function ptLoc(){const c=ptCfg();
+  if(c.mode==='city'){const ct=CITIES.find(x=>x[0]===c.city);if(ct)return{lat:ct[1],lng:ct[2],tz:ct[3],name:ct[0]}}
+  const p=S.get('adhkar:pos',null);if(p&&typeof p.lat==='number')return{lat:p.lat,lng:p.lng,tz:null,name:nearName(p)};return null}
+function tzOff(tz,d){try{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+  return(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-Math.floor(d.getTime()/1000)*1000)/36e5}catch(e){return-d.getTimezoneOffset()/60}}
+function locToday(loc){if(loc.tz){try{const p={};new Intl.DateTimeFormat('en-US',{timeZone:loc.tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{y:+p.year,m:+p.month-1,d:+p.day}}catch(e){}}
+  const n=new Date();return{y:n.getFullYear(),m:n.getMonth(),d:n.getDate()}}
+function isRam(y,m,d){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m,d,12)))==='9'}catch(e){return false}}
+function ptDay(off){
+  const c=ptCfg(),loc=ptLoc();if(!loc)return null;
+  const b=locToday(loc),u=new Date(Date.UTC(b.y,b.m,b.d+off)),y=u.getUTCFullYear(),m=u.getUTCMonth(),d=u.getUTCDate();
+  const tz=loc.tz?tzOff(loc.tz,new Date(Date.UTC(y,m,d,12))):-new Date(y,m,d,12).getTimezoneOffset()/60;
+  const M=METHODS[c.method],r=solve(y,m,d,loc.lat,loc.lng,tz,M,+c.asr||1,isRam(y,m,d));if(!r)return null;
+  const o={y,m,d},ma=M.adj||{};
+  ['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(k=>{const a=(c.adj[k]||0)+(ma[k]||0);o[k]=Math.round((Date.UTC(y,m,d)+(r[k]-tz)*36e5+a*6e4)/6e4)*6e4});
+  return o}
+function ptKey(){const loc=ptLoc();if(!loc)return'none';const b=locToday(loc);return JSON.stringify([ptCfg(),loc.lat,loc.lng,loc.tz,b.y,b.m,b.d])}
+function ptRefresh(){const loc=ptLoc(),t=loc?ptDay(0):null,n=loc?ptDay(1):null;PT=(t&&n)?{today:t,next:n,loc,key:ptKey()}:null;renderPray()}
+function fmtT(ms,tz){const o={hour:'numeric',minute:'2-digit',hour12:true};if(tz)o.timeZone=tz;const p={};
+  try{new Intl.DateTimeFormat('ar-SA-u-nu-latn',o).formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value)}catch(e){return''}return p.hour+':'+p.minute+'<i>'+(p.dayPeriod||'')+'</i>'}
+function fmtMin(m){const h=Math.floor(m/60)%24,mm=m%60;return((h%12)||12)+':'+String(mm).padStart(2,'0')+' '+(h>=12?'م':'ص')}
+function prayNames(t){const fri=new Date(Date.UTC(t.y,t.m,t.d)).getUTCDay()===5;return[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr',fri?'الجمعة':'الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']]}
+function renderPray(){
+  const el=$('#pry');if(!el)return;
+  if(!PT){
+    const den=locErr===1;
+    el.innerHTML='<div class="pn">'+(den?'إذن الموقع مرفوض — اختر مدينتك لعرض أوقات الصلاة':'أوقات الصلاة: فعّل الموقع أو اختر مدينتك')+'</div><button class="pe" id="pe">'+(den?'اختيار مدينة':'تفعيل الموقع')+'</button>';
+    const b=el.querySelector('#pe');if(b)b.onclick=e=>{e.stopPropagation();if(den)openPray();else locate(true).then(ok=>{if(!ok)openPray()})};
+    return}
+  const t=PT.today,tz=PT.loc.tz;
+  el.innerHTML='<div class="pn" id="pn"></div><div class="pr">'+prayNames(t).map(c=>'<div data-k="'+c[0]+'"'+(c[0]==='sunrise'?' class="sr"':'')+'><small>'+c[1]+'</small><b>'+fmtT(t[c[0]],tz)+'</b></div>').join('')+'</div>';
+  ptTick()}
+function ptTick(){
+  if(!PT)return;
+  if(PT.key!==ptKey()){ptRefresh();return}
+  const now=Date.now(),ord=['fajr','dhuhr','asr','maghrib','isha'],nm=prayNames(PT.today);
+  let key=ord.find(k=>PT.today[k]>now),ms,has=!!key;
+  if(has)ms=PT.today[key];else{key='fajr';ms=PT.next.fajr}
+  const name=nm.find(x=>x[0]===key)[1],s=Math.max(0,Math.round((ms-now)/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);
+  const pn=$('#pn');if(pn)pn.textContent='الصلاة القادمة: '+name+' — بعد '+h+':'+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+' · '+PT.loc.name;
+  document.querySelectorAll('.pr div').forEach(d=>d.classList.toggle('nx',has&&d.dataset.k===key))}
+function toastMsg(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3500)}
+function locate(force){
+  return new Promise(res=>{
+    if(!navigator.geolocation||locBusy){res(false);return}
+    locBusy=true;
+    navigator.geolocation.getCurrentPosition(p=>{
+      locBusy=false;locErr=0;
+      const n={lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3),ts:Date.now()},o=S.get('adhkar:pos',null);
+      S.set('adhkar:pos',n);
+      if(!o||dist(o,n)>20){ptRefresh();if(o)toastMsg('📍 تم تحديث الموقع وأوقات الصلاة')}
+      res(true)
+    },e=>{locBusy=false;locErr=(e&&e.code)||2;renderPray();res(false)},{enableHighAccuracy:false,timeout:12000,maximumAge:force?0:600000})})}
+function ptStart(){
+  ptRefresh();
+  if(ptCfg().mode!=='auto')return;
+  const go=()=>{locate(false)};
+  if(navigator.permissions&&navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')go();else if(r.state==='denied'){locErr=1;renderPray()}}).catch(go)
+  }else go()}
+function effMin(r,c){
+  if(c.rel&&c.rel!=='fixed'&&PT&&PT.today&&PT.today[c.rel]){const d=new Date(PT.today[c.rel]+(c.off||0)*6e4);return d.getHours()*60+d.getMinutes()}
+  const p=c.t.split(':');return(+p[0])*60+(+p[1])}
+function ago(ts){const m=Math.round((Date.now()-ts)/6e4);return m<1?'الآن':m<60?'قبل '+m+' دقيقة':m<1440?'قبل '+Math.round(m/60)+' ساعة':'قبل '+Math.round(m/1440)+' يوم'}
+function openPray(){
+  const c=ptCfg(),ov=$('#ov');
+  const opt=(a,v)=>a.map(x=>'<option value="'+x[0]+'"'+(String(v)===String(x[0])?' selected':'')+'>'+x[1]+'</option>').join('');
+  ov.innerHTML='<div class="sheet"><h3><span>أوقات الصلاة</span><button class="x">'+ic('x')+'</button></h3><div class="goal" id="ls"></div>'
+   +'<div class="rr"><label>الموقع</label><select data-p="mode">'+opt([['auto','تلقائي (حسب موقع الجوال)'],['city','مدينة محددة']],c.mode)+'</select></div>'
+   +'<div class="rr"><label>المدينة</label><select data-p="city">'+CITIES.map(x=>'<option'+(c.city===x[0]?' selected':'')+'>'+x[0]+'</option>').join('')+'</select></div>'
+   +'<button class="pbtn" id="lc">'+ic('pin')+' تحديث الموقع الآن</button>'
+   +'<div class="rr"><label>طريقة الحساب</label><select data-p="method">'+opt(Object.keys(METHODS).map(k=>[k,METHODS[k].n]),c.method)+'</select></div>'
+   +'<div class="rr"><label>العصر</label><select data-p="asr">'+opt([[1,'الجمهور (ظل مثله)'],[2,'الحنفي (ظل مثليه)']],c.asr)+'</select></div>'
+   +'<div class="goal" style="margin-top:14px">تعديل بالدقائق (+ يؤخّر الوقت، − يقدّمه)</div><div class="adj">'+ADJ.map(a=>'<label><span>'+a[1]+'</span><input type="number" min="-30" max="30" data-a="'+a[0]+'" value="'+c.adj[a[0]]+'"></label>').join('')+'</div>'
+   +'<div class="goal" style="margin-top:14px">أوقات اليوم</div><div id="tl"></div>'
+   +'<div class="goal" style="margin-top:12px">الأوقات محسوبة فلكياً على جهازك حسب الموقع، وهي تقديرية: قد تختلف دقيقة أو دقيقتين عن تقويم بلدك الرسمي، فاضبط الطريقة أو الدقائق عند الحاجة.</div></div>';
+  ov.classList.add('show');
+  const fill=()=>{
+    const cc=ptCfg(),p=S.get('adhkar:pos',null);
+    $('#ls').textContent=cc.mode==='city'?'📍 المدينة: '+cc.city:p?'📍 '+nearName(p)+' — آخر تحديث '+ago(p.ts):locErr===1?'⛔ إذن الموقع مرفوض: اختر مدينة، أو فعّل الإذن من إعدادات Safari':'📍 لم يُحدَّد موقعك بعد';
+    $('#tl').innerHTML=PT?prayNames(PT.today).map(x=>'<div class="tr"><span>'+x[1]+'</span><b>'+fmtT(PT.today[x[0]],PT.loc.tz)+'</b></div>').join(''):'<div class="goal">لا تتوفر أوقات بعد.</div>'};
+  const save=()=>{const o=ptCfg();ov.querySelectorAll('[data-p]').forEach(e=>{o[e.dataset.p]=e.value});ov.querySelectorAll('[data-a]').forEach(e=>{o.adj[e.dataset.a]=Math.max(-30,Math.min(30,+e.value||0))});o.asr=+o.asr;S.set('adhkar:pt',o);ptRefresh();fill()};
+  ov.querySelectorAll('[data-p],[data-a]').forEach(e=>{e.onchange=save});
+  ov.querySelector('#lc').onclick=()=>{const o=ptCfg();o.mode='auto';S.set('adhkar:pt',o);ov.querySelector('[data-p=mode]').value='auto';locBusy=false;locate(true).then(()=>{ptRefresh();fill()})};
+  fill()}
+function openRem(){
+  const rm=getRem(),ov=$('#ov'),ns='Notification' in window?Notification.permission:'na';
+  const tx=ns==='granted'?'✅ إشعارات الجهاز مفعّلة':ns==='denied'?'⛔ الإشعارات محجوبة من إعدادات الجهاز':ns==='na'?'ℹ️ إشعارات الجهاز تعمل بعد تثبيت التطبيق على الشاشة الرئيسية':'🔕 إشعارات الجهاز غير مفعّلة بعد';
+  const ro=[['fixed','وقت ثابت'],['fajr','بعد الفجر'],['sunrise','بعد الشروق'],['dhuhr','بعد الظهر'],['asr','بعد العصر'],['maghrib','بعد المغرب'],['isha','بعد العشاء']];
+  const row=r=>{const c=rm[r.id],fx=c.rel==='fixed'||!PT;
+    return'<div class="rc"><div class="rr"><label><input type="checkbox" data-id="'+r.id+'"'+(c.on?' checked':'')+'> '+r.n+'</label><select data-rel="'+r.id+'">'+ro.map(o=>'<option value="'+o[0]+'"'+(c.rel===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
+     +'<div class="rr sub">'+(c.rel==='fixed'?'<span>الساعة</span><input type="time" data-t="'+r.id+'" value="'+c.t+'">':'<span>بعد (دقيقة)</span><input type="number" min="0" max="240" data-off="'+r.id+'" value="'+c.off+'">')+'<small>'+(fx&&c.rel!=='fixed'?'الموقع غير محدد: يُستخدم '+fmtMin(effMin(r,c)):'اليوم: '+fmtMin(effMin(r,c)))+'</small></div></div>'};
+  ov.innerHTML='<div class="sheet"><h3><span>'+ic('bell')+' تنبيهات الأذكار</span><button class="x">'+ic('x')+'</button></h3><div class="goal">'+tx+'</div>'+(ns==='default'?'<button class="pbtn" id="rq">تفعيل إشعارات الجهاز</button>':'')
+   +R.map(row).join('')
+   +'<button class="pbtn" id="rtest">'+ic('bell')+' تجربة تنبيه الآن</button><button class="pbtn" id="rics">'+ic('cal')+' إضافة للتقويم (ينبّهك والتطبيق مغلق)</button>'
+   +'<div class="goal" style="margin-top:14px">التنبيه داخل التطبيق يظهر عند فتحه أو وهو مفتوح. أما والتطبيق مغلق فأضفها للتقويم: التنبيهات المرتبطة بالصلاة تُصدَّر للأيام الثلاثين القادمة، فأعد التصدير كل شهر.</div></div>';
+  ov.classList.add('show');
+  const save=()=>{const o=getRem();
+    ov.querySelectorAll('[data-id]').forEach(e=>{o[e.dataset.id].on=e.checked});
+    ov.querySelectorAll('[data-rel]').forEach(e=>{o[e.dataset.rel].rel=e.value});
+    ov.querySelectorAll('[data-t]').forEach(e=>{if(e.value)o[e.dataset.t].t=e.value});
+    ov.querySelectorAll('[data-off]').forEach(e=>{o[e.dataset.off].off=Math.max(0,Math.min(240,+e.value||0))});
+    S.set('adhkar:rem',o);S.set('adhkar:remfired',{})};
+  ov.querySelectorAll('input').forEach(i=>{i.onchange=()=>{save();check()}});
+  ov.querySelectorAll('[data-rel]').forEach(i=>{i.onchange=()=>{save();openRem();check()}});
+  const rq=ov.querySelector('#rq');if(rq)rq.onclick=()=>{try{Notification.requestPermission().then(openRem)}catch(e){}};
+  ov.querySelector('#rtest').onclick=()=>{ov.classList.remove('show');fire(R[0],docIdx(R[0]))};
+  ov.querySelector('#rics').onclick=dlIcs}
+function buildIcs(){
+  const rm=getRem(),now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+  const base=location.origin+location.pathname,L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adhkar//AR//EN','CALSCALE:GREGORIAN'];
+  R.forEach(r=>{
+    const c=rm[r.id];if(!c.on)return;
+    const i=docIdx(r),desc='حان وقت '+r.n+'\\n'+base+(i>=0?'#'+docs[i].slug:'');
+    const ev=(uid,s,rr)=>{const e=new Date(s.getTime()+6e5);
+      L.push('BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+f(now),'DTSTART:'+f(s),'DTEND:'+f(e));if(rr)L.push('RRULE:FREQ=DAILY');
+      L.push('SUMMARY:🔔 '+r.n,'DESCRIPTION:'+desc,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+r.n,'TRIGGER:PT0M','END:VALARM','END:VEVENT')};
+    if(c.rel!=='fixed'&&PT){
+      for(let k=0;k<30;k++){const day=ptDay(k),ms=day&&day[c.rel];if(!ms)continue;const s=new Date(ms+(c.off||0)*6e4);ev('adhkar-'+r.id+'-'+f(s).slice(0,8)+'@'+location.hostname,s,false)}
+    }else{const p=c.t.split(':');ev('adhkar-'+r.id+'@'+location.hostname,new Date(now.getFullYear(),now.getMonth(),now.getDate(),+p[0],+p[1]),true)}
+  });
+  L.push('END:VCALENDAR');return L.join('\r\n')}
+/* backup */
+function gatherBackup(){
+  const o={app:'adhkar-viewer',v:1,ts:Date.now(),data:{}},cut=Date.now()-3*864e5;
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);if(!k||k.indexOf('adhkar:')!==0)continue;
+    if(/^adhkar:(txt:|list$|repo$|remfired$|pos$)/.test(k))continue;
+    const m=k.match(/^adhkar:(\d{4})-(\d+)-(\d+):/);if(m&&new Date(+m[1],+m[2]-1,+m[3]).getTime()<cut)continue;
+    o.data[k]=localStorage.getItem(k)}
+  return o}
+function backupCode(){return'ADHKAR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(gatherBackup()))))}
+function mergeStreak(raw){
+  const a=loadV(),b=Object.assign({last:'',streak:0,best:0,total:0,days:[],done:{},comp:0,full:0,badges:{}},JSON.parse(raw));
+  const kd=k=>{const p=String(k).split('-');return new Date(+p[0],+p[1]-1,+p[2]).getTime()};
+  const days=Array.from(new Set((a.days||[]).concat(Array.isArray(b.days)?b.days:[]))).sort((x,y)=>kd(x)-kd(y)).slice(-60);
+  const done=Object.assign({},a.done);Object.keys(b.done||{}).forEach(k=>{done[k]=Array.from(new Set((done[k]||[]).concat(b.done[k]||[])))});
+  const last=days.length?days[days.length-1]:'';let run=0;
+  if(last){const d=new Date(kd(last)),set=new Set(days);while(set.has(keyOf(d))){run++;d.setDate(d.getDate()-1)}}
+  S.set('adhkar:streak',{last,days,done,badges:Object.assign({},b.badges,a.badges),comp:Math.max(a.comp,b.comp||0),full:Math.max(a.full,b.full||0),
+    best:Math.max(a.best,b.best||0,run),total:Math.max(a.total,b.total||0,days.length),streak:Math.max(run,a.last===last?a.streak:0,b.last===last?b.streak:0)})}
+function applyBackup(txt){
+  let o;try{txt=String(txt).trim();if(txt.indexOf('ADHKAR1:')===0)txt=decodeURIComponent(escape(atob(txt.slice(8).replace(/\s/g,''))));o=JSON.parse(txt)}catch(e){return'الملف أو الرمز غير صالح'}
+  if(!o||o.app!=='adhkar-viewer'||!o.data||typeof o.data!=='object')return'هذا ليس ملف نسخة احتياطية لهذه الأداة';
+  let n=0;
+  Object.keys(o.data).forEach(k=>{
+    if(k.indexOf('adhkar:')!==0||k.length>80||/^adhkar:(txt:|list$|repo$|pos$|remfired$)/.test(k))return;
+    const v=o.data[k];if(typeof v!=='string'||v.length>200000)return;
+    try{JSON.parse(v);if(k==='adhkar:streak')mergeStreak(v);else localStorage.setItem(k,v);n++}catch(e){}});
+  return n}
+async function doExport(){
+  const json=JSON.stringify(gatherBackup()),name='adhkar-backup-'+keyOf(new Date())+'.json';
+  try{const f=new File([json],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'نسخة الأذكار الاحتياطية'});return'تم تجهيز الملف للمشاركة أو الحفظ'}}
+  catch(e){if(e&&e.name==='AbortError')return''}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;document.body.append(a);a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},15000);return'تم تنزيل الملف '+name}
+function openBackup(){
+  const ov=$('#ov');
+  ov.innerHTML='<div class="sheet"><h3><span>النسخ الاحتياطي</span><button class="x">'+ic('x')+'</button></h3>'
+   +'<div class="goal">يحفظ سلسلتك وشاراتك وإعداداتك (الصلاة والتنبيهات والصوت) في ملف أو رمز، لتستعيدها على أي جهاز أو بعد مسح بيانات المتصفح. لا يُرسَل شيء إلى أي خادم، وتبقى بياناتك عندك.</div>'
+   +'<button class="pbtn" id="bx">'+ic('upload')+' تصدير ومشاركة الملف</button><button class="pbtn alt" id="bc">'+ic('copy')+' نسخ الرمز</button>'
+   +'<div class="goal" style="margin-top:18px">الاستعادة تدمج سلسلتك وشاراتك مع الموجود عندك ولا تحذف شيئاً، وتستبدل الإعدادات.</div>'
+   +'<button class="pbtn" id="bi">'+ic('download')+' استيراد من ملف</button><input type="file" id="bf" accept=".json,application/json,text/plain" hidden>'
+   +'<textarea id="bt" rows="3" placeholder="أو الصق الرمز هنا"></textarea><button class="pbtn alt" id="br">استعادة من الرمز</button><div class="goal" id="bm" style="margin-top:12px"></div></div>';
+  ov.classList.add('show');
+  const msg=t=>{$('#bm').textContent=t};
+  const fin=r=>{if(typeof r==='number'){msg(r?'تمت الاستعادة ('+r+' عنصر). سيُعاد تحميل الصفحة…':'لم يُعثر على بيانات صالحة للاستعادة');if(r)setTimeout(()=>location.reload(),1400)}else msg(r)};
+  $('#bx').onclick=async()=>{msg(await doExport())};
+  $('#bc').onclick=async()=>{const code=backupCode();$('#bt').value=code;try{await navigator.clipboard.writeText(code);msg('تم نسخ الرمز. الصقه في رسالة أو ملاحظة تحتفظ بها.')}catch(e){$('#bt').select();msg('انسخ الرمز الظاهر في الخانة يدوياً.')}};
+  $('#bi').onclick=()=>$('#bf').click();
+  $('#bf').onchange=()=>{const f=$('#bf').files&&$('#bf').files[0];if(!f)return;const r=new FileReader();r.onload=()=>fin(applyBackup(r.result));r.readAsText(f)};
+  $('#br').onclick=()=>{const t=$('#bt').value.trim();if(!t){msg('الصق الرمز أولاً');return}fin(applyBackup(t))}}
+function openHub(){
+  const ov=$('#ov'),it=(id,icn,t,d)=>'<button class="hub" id="'+id+'"><span class="hi">'+ic(icn)+'</span><span><b>'+t+'</b><small>'+d+'</small></span></button>';
+  ov.innerHTML='<div class="sheet"><h3><span>الإعدادات</span><button class="x">'+ic('x')+'</button></h3>'
+   +it('h1','pin','أوقات الصلاة والموقع','التحديث التلقائي وطريقة الحساب والتعديل بالدقائق')
+   +it('h2','bell','تنبيهات الأذكار','أوقات ثابتة أو بعد الفجر والعصر والعشاء')
+   +it('h3','sliders','الصوت والاهتزاز','نغمة الضغط والإتمام')
+   +it('h4','download','النسخ الاحتياطي والاستعادة','انقل سلسلتك وإعداداتك إلى أي جهاز')+'</div>';
+  ov.classList.add('show');
+  $('#h1').onclick=openPray;$('#h2').onclick=openRem;$('#h3').onclick=openSet;$('#h4').onclick=openBackup}
+
 visit();
 init();
+try{ptStart();$('#pry').onclick=openPray;setInterval(()=>{if(!document.hidden)ptStart()},1800000)}catch(e){}
 })();
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
