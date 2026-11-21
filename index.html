@@ -26,46 +26,59 @@ button{font-family:inherit}
 .wrap{max-width:720px;margin:auto;padding:0 16px 70px}
 
 /* hero */
-.hero{background:var(--hg,#0f766e);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 22px;border-radius:0 0 clamp(26px,7vw,40px) clamp(26px,7vw,40px);box-shadow:var(--sh);position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:min(60vw,300px);height:min(60vw,300px);border-radius:50%;background:rgba(255,255,255,.07);left:-12%;bottom:-25%;pointer-events:none}
-.hero:after{content:"";position:absolute;width:min(38vw,190px);height:min(38vw,190px);border-radius:50%;background:rgba(255,255,255,.05);right:-6%;top:-8%;pointer-events:none}
-.hin{position:relative;z-index:1;max-width:720px;margin:0 auto;text-align:center}
-.top{display:flex;justify-content:space-between;align-items:center}
-.g2{display:flex;gap:8px}
-.ib{flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:13px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.bsm{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-family:'Amiri Quran',serif;font-size:clamp(1.15rem,5.2vw,1.55rem);line-height:2.1}
-.bsm span{white-space:nowrap}
-.bsm i{flex:1;max-width:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7))}
-.bsm i:last-child{background:linear-gradient(270deg,transparent,rgba(255,255,255,.7))}
-.gr{font-weight:600;opacity:.9;font-size:clamp(.9rem,3.6vw,1.05rem);margin-top:2px}
-.clock{direction:ltr;display:flex;justify-content:center;font-size:clamp(3.2rem,16vw,4.8rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;margin-top:2px}
-.hm{position:relative;display:inline-block}
-.sx{position:absolute;left:100%;top:.42em;margin-left:8px;display:flex;flex-direction:column;align-items:flex-start;font-size:.3em;font-weight:700;line-height:1.3;opacity:.92}
-.sx em{font-style:normal;font-weight:800;opacity:.85}
-.glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.dates{margin:12px auto 0;padding:10px 16px;max-width:460px}
-.hjr{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(1rem,4.3vw,1.18rem)}
-.hjr .ic{width:18px;height:18px;opacity:.9}
-.dates>span{display:block;margin-top:2px;font-size:clamp(.82rem,3.4vw,.94rem);opacity:.85}
-.streak{margin:10px auto 0;padding:14px 14px 12px;max-width:460px;cursor:pointer;text-align:start}
-.sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.sl{display:flex;align-items:center;gap:10px}
-.fl{width:38px;height:38px;border-radius:12px;background:rgba(255,215,120,.22);color:#ffd479;display:inline-flex;align-items:center;justify-content:center}
-.sl small,.sg small{display:block;font-size:.7rem;opacity:.8}
-.sl b{font-size:1.15rem;line-height:1.2}
-.sg{text-align:end;font-size:.8rem;font-weight:600}
-.wk{display:flex;justify-content:center;gap:clamp(6px,2.6vw,12px);margin-top:12px}
-.wk div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.68rem;opacity:.95}
-.wk i{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-style:normal;font-size:11px;font-weight:800}
-.wk i:before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28)}
-.wk .on i:before{background:rgba(255,255,255,.85)}
-.wk .ok i{background:#ffd479;color:#3a2a08}
-.wk .ok i:before{display:none}
-.wk .td i{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
-.gb{height:5px;background:rgba(255,255,255,.22);border-radius:5px;overflow:hidden;margin-top:12px}
-.gb i{display:block;height:100%;background:#ffd479;border-radius:5px;transition:width .5s}
-.st2{font-size:.8rem;margin-top:8px;text-align:center;opacity:.95}
 
+/* hero */
+.hero{background:var(--hg,#0f766e);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 14px;border-radius:0 0 28px 28px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='white' stroke-width='1'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px;opacity:.08;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero:after{content:"";position:absolute;width:min(55vw,260px);height:min(55vw,260px);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 70%);right:-10%;top:-30%;pointer-events:none}
+.hin{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.top{display:flex;align-items:center;gap:8px}
+.g2{display:flex;gap:6px}
+.ib{flex:none;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:11px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ib .ic{width:17px;height:17px}
+.bsm{flex:1;min-width:0;text-align:center;font-family:'Amiri Quran',serif;font-size:clamp(.95rem,4.2vw,1.2rem);line-height:1.7;opacity:.95;white-space:nowrap;overflow:hidden}
+.main{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.dt{min-width:0;text-align:start}
+.dt small{display:block;font-size:.7rem;font-weight:600;opacity:.8}
+.dt b{display:block;font-size:clamp(.9rem,4vw,1.1rem);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt span{display:block;margin-top:1px;font-size:clamp(.72rem,3.2vw,.84rem);opacity:.85;white-space:nowrap}
+.clock{direction:ltr;flex:none;display:flex;align-items:center;gap:6px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.hm{font-size:clamp(2.5rem,12vw,3.4rem);letter-spacing:-1px}
+.sx{position:relative;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem}
+.sx svg{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:2.6}
+.sx .rb{stroke:rgba(255,255,255,.22)}
+.sx .rf{stroke:#fff;stroke-linecap:round;stroke-dasharray:94.25}
+.ap{font-style:normal;font-size:.8rem;font-weight:800;opacity:.9;align-self:flex-end;margin-bottom:.4rem}
+.glass{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dock{margin-top:10px;padding:10px 10px 9px}
+.pry{cursor:pointer}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;font-weight:700;margin-bottom:5px;padding:0 4px}
+.ph #pl{font-weight:600;opacity:.8;font-size:.7rem;white-space:nowrap}
+.pr{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.pr div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:11px}
+.pr small{font-size:.62rem;opacity:.85}
+.pr b{font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr b i{font-style:normal;font-size:.54rem;opacity:.8;margin-inline-start:2px}
+.pr .nx{background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+.pr .sr{opacity:.65}
+.pgb{height:3px;border-radius:3px;background:rgba(255,255,255,.2);margin:6px 4px 0;overflow:hidden}
+.pgb i{display:block;height:100%;width:0;background:#ffd479;transition:width 1s linear}
+.pe{padding:6px 14px;border-radius:10px;border:0;background:rgba(255,255,255,.26);color:#fff;font:700 .78rem Cairo;cursor:pointer}
+.streak{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.16);cursor:pointer}
+.s1{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px}
+.sf{display:flex;align-items:center;gap:6px}
+.sf .ic{width:18px;height:18px;color:#ffd479}
+.sf b{font-size:1.1rem}
+.sf small{font-size:.72rem;opacity:.85}
+.wk{display:flex;gap:clamp(4px,1.8vw,7px)}
+.wk i{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-style:normal;font-size:.62rem;font-weight:800;background:rgba(255,255,255,.18);color:rgba(255,255,255,.85)}
+.wk .on{background:rgba(255,255,255,.82);color:#13312e}
+.wk .ok{background:#ffd479;color:#3a2a08}
+.wk .td{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.s2{display:flex;align-items:center;gap:8px;margin-top:7px;padding:0 4px;font-size:.7rem}
+.gb{flex:1;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.gb i{display:block;height:100%;background:#ffd479;border-radius:4px;transition:width .5s}
+.s2 span{white-space:nowrap;opacity:.95}
 /* mini bar */
 .mini{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 52px);padding:env(safe-area-inset-top,0px) max(16px,calc((100% - 720px)/2)) 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--hg,#0f766e);color:#fff;border-radius:0 0 18px 18px;box-shadow:var(--sh);transform:translateY(-115%);transition:transform .3s}
 body.sc .mini{transform:none}
@@ -145,16 +158,6 @@ body.sc .up{opacity:1;pointer-events:auto}
 .hx{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;overflow:hidden;pointer-events:none}
 .rr select{font:inherit;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rr input[type=range]{width:150px;accent-color:var(--acc)}
-.pry{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);cursor:pointer}
-.pn{font-size:.8rem;font-weight:700;margin-bottom:8px;opacity:.95}
-.pr{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
-.pr div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px}
-.pr small{font-size:.64rem;opacity:.85}
-.pr b{font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pr b i{font-style:normal;font-size:.56rem;opacity:.8;margin-inline-start:2px}
-.pr .nx{background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-.pr .sr{opacity:.7}
-.pe{margin-top:8px;padding:8px 18px;border-radius:12px;border:0;background:rgba(255,255,255,.26);color:#fff;font:700 .85rem Cairo;cursor:pointer}
 .hub{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);cursor:pointer;font-family:inherit}
 .hub .hi{width:40px;height:40px;border-radius:12px;background:var(--card);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .hub b{display:block;font-size:.95rem}
@@ -170,7 +173,7 @@ body.sc .up{opacity:1;pointer-events:auto}
 #bt{width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
 .rr.sub{border-bottom:0;padding-top:0;font-size:.85rem;color:var(--mut)}
 .rr.sub small{flex:1;text-align:end}
-@media(min-width:900px){.wrap,.hin{max-width:780px}.t{font-size:calc(var(--fs)*1.6rem)}.clock{font-size:5rem}}
+@media(min-width:900px){.wrap,.hin{max-width:780px}.t{font-size:calc(var(--fs)*1.6rem)}.hm{font-size:3.6rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -197,14 +200,15 @@ body.sc .up{opacity:1;pointer-events:auto}
 <div class="mini"><b id="mt"></b><span class="mc" id="mc"></span></div>
 <header class="hero"><div class="hin">
   <div class="top">
-    <span class="g2"><button class="ib" id="th" aria-label="الوضع"><svg class="ic"><use href="#i-moon"/></svg></button><button class="ib" id="bl" aria-label="التنبيهات"><svg class="ic"><use href="#i-bell"/></svg></button><button class="ib" id="bs" aria-label="الصوت والاهتزاز"><svg class="ic"><use href="#i-sliders"/></svg></button></span>
+    <span class="g2"><button class="ib" id="th" aria-label="الوضع"><svg class="ic"><use href="#i-moon"/></svg></button><button class="ib" id="bl" aria-label="التنبيهات"><svg class="ic"><use href="#i-bell"/></svg></button><button class="ib" id="bs" aria-label="الإعدادات"><svg class="ic"><use href="#i-sliders"/></svg></button></span>
+    <div class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
     <button class="ib" id="rf" aria-label="تحديث"><svg class="ic"><use href="#i-refresh"/></svg></button>
   </div>
-  <div class="bsm"><i></i><span>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><i></i></div>
-  <div class="gr" id="gr"></div>
-  <div class="clock" id="clk"></div>
-  <div class="glass dates"><div class="hjr"><svg class="ic"><use href="#i-moon"/></svg><b id="hj"></b></div><span id="gg"></span><div class="pry" id="pry"></div></div>
-  <div class="glass streak" id="stk"></div>
+  <div class="main">
+    <div class="dt"><small id="gr"></small><b id="hj"></b><span id="gg"></span></div>
+    <div class="clock" id="clk"></div>
+  </div>
+  <div class="glass dock"><div class="pry" id="pry"></div><div class="streak" id="stk"></div></div>
 </div></header>
 <div class="wrap">
   <div class="rem" id="rem" hidden></div>
@@ -259,15 +263,17 @@ const F={t:mk('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit',second:'2-digit
  g:mk('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}),
  hs:mk('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}),
  gs:mk('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'}),
- wd:mk('ar-SA',{weekday:'narrow'})};
+ wd:mk('ar-SA',{weekday:'narrow'}),
+ hd:mk('ar-SA-u-ca-islamic-umalqura-nu-latn',{weekday:'long',day:'numeric',month:'long'}),
+ hy:mk('ar-SA-u-ca-islamic-umalqura-nu-latn',{year:'numeric'})};
 const G=[[0,5,'#0b132b','#1c2d5a'],[5,7,'#2b3a67','#c86b85'],[7,11,'#0f766e','#3aa9a0'],[11,15,'#1d6fa5','#4fb3d9'],[15,18,'#b45f06','#d9954a'],[18,20,'#7b2d5b','#d4695a'],[20,24,'#0b132b','#1c2d5a']];
 function tick(){try{
   const d=new Date(),h=d.getHours(),p={};
   F.t.formatToParts(d).forEach(x=>p[x.type]=x.value);
-  $('#clk').innerHTML='<span class="hm">'+p.hour+':'+p.minute+'<span class="sx"><b>'+p.second+'</b><em>'+(p.dayPeriod||'')+'</em></span></span>';
+  $('#clk').innerHTML='<span class="hm">'+p.hour+':'+p.minute+'</span><span class="sx"><svg viewBox="0 0 36 36"><circle class="rb" cx="18" cy="18" r="15"/><circle class="rf" cx="18" cy="18" r="15" style="stroke-dashoffset:'+(94.25*(1-(+p.second)/60)).toFixed(1)+'"/></svg><b>'+p.second+'</b></span><em class="ap">'+(p.dayPeriod||'')+'</em>';
   $('#mc').innerHTML=p.hour+':'+p.minute+'<small>:'+p.second+' '+(p.dayPeriod||'')+'</small><em>'+F.hs.format(d)+' • '+F.gs.format(d)+'</em>';
-  $('#hj').textContent=F.h.format(d);
-  $('#gg').textContent=F.g.format(d)+' م';
+  $('#hj').textContent=F.hd.format(d);
+  $('#gg').textContent=F.hy.format(d)+' · '+F.g.format(d)+' م';
   const g=G.find(x=>h>=x[0]&&h<x[1]);
   document.documentElement.style.setProperty('--hg','linear-gradient(160deg,'+g[2]+','+g[3]+')');
   $('#gr').textContent=h<5||h>=20?'ليلة طيبة':h<12?'صباح الخير':h<18?'طاب يومك':'مساء الخير';
@@ -417,14 +423,14 @@ function renderStreak(v){
     const n=v.streak,op=new Set(v.days);let cols='';
     for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=keyOf(d);
       const ok=(v.done[k]||[]).length>0,c=(ok?'ok':op.has(k)?'on':'')+(i===0?' td':'');
-      cols+='<div class="'+c+'"><i>'+(ok?ic('check').replace('class="ic"','class="ic" style="width:12px;height:12px;stroke-width:3"'):'')+'</i><span>'+F.wd.format(d)+'</span></div>'}
-    const w=n===1?'يوم واحد':n===2?'يومان':n<=10?n+' أيام':n+' يوماً';
-    const em=BG.filter(b=>v.badges[b.id]).map(b=>b.e).join(' ');
+      cols+='<i class="'+c.trim()+'">'+F.wd.format(d)+'</i>'}
+    const num=n===2?'يومان':String(n),unit=n===2?'':n===1?'يوم':n<=10?'أيام':'يوماً';
+    const em=BG.filter(b=>v.badges[b.id]).map(b=>b.e).slice(-3).join('');
     const nb=BG.find(b=>b.k==='s'&&!v.badges[b.id]);
     const pct=nb?Math.min(100,Math.round(n/nb.n*100)):100;
-    const goal=nb?'<small>الهدف التالي</small>'+nb.e+' '+nb.t+' ('+n+'/'+nb.n+')':'<small>الهدف</small>🎉 اكتملت الأهداف';
-    $('#stk').innerHTML='<div class="sh"><div class="sl"><span class="fl">'+ic('flame')+'</span><div><small>سلسلتك</small><b>'+w+'</b></div></div><div class="sg">'+goal+'</div></div>'
-      +'<div class="wk">'+cols+'</div><div class="gb"><i style="width:'+pct+'%"></i></div>'+(em?'<div class="st2">'+em+'</div>':'');
+    const goal=nb?nb.e+' '+nb.t+' '+n+'/'+nb.n:'🎉 اكتملت الأهداف';
+    $('#stk').innerHTML='<div class="s1"><span class="sf">'+ic('flame')+'<b>'+num+'</b><small>'+unit+'</small></span><div class="wk">'+cols+'</div></div>'
+      +'<div class="s2"><div class="gb"><i style="width:'+pct+'%"></i></div><span>'+goal+(em?' · '+em:'')+'</span></div>';
   }catch(e){}
 }
 function visit(){
@@ -459,7 +465,7 @@ function openPanel(){
   const nb=BG.find(b=>b.k==='s'&&!v.badges[b.id]);
   const pct=nb?Math.min(100,Math.round(v.streak/nb.n*100)):100;
   const st=[[v.streak,'السلسلة الحالية'],[v.best,'أفضل سلسلة'],[csOf(v),'سلسلة الإتمام'],[v.total,'أيام الفتح'],[v.comp,'مجموعات مكتملة'],[v.full,'أيام كاملة']];
-  const fmt=k=>{const p=k.split('-');return F.gs.format(new Date(+p[0],+p[1]-1,+p[2]))};
+  const fmt=k=>{try{const p=String(k).split('-');return F.gs.format(new Date(+p[0],+p[1]-1,+p[2]))}catch(e){return''}};
   ov.innerHTML='<div class="sheet"><h3><span>🏆 إنجازاتك</span><button class="x">'+ic('x')+'</button></h3>'
    +'<div class="stats">'+st.map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'
    +(nb?'<div class="goal">الهدف التالي: '+nb.e+' '+nb.t+' — '+v.streak+' من '+nb.n+'<div class="bar"><i style="width:'+pct+'%"></i></div></div>':'<div class="goal">🎉 حققت كل أهداف السلسلة</div>')
@@ -654,20 +660,23 @@ function renderPray(){
   const el=$('#pry');if(!el)return;
   if(!PT){
     const den=locErr===1;
-    el.innerHTML='<div class="pn">'+(den?'إذن الموقع مرفوض — اختر مدينتك لعرض أوقات الصلاة':'أوقات الصلاة: فعّل الموقع أو اختر مدينتك')+'</div><button class="pe" id="pe">'+(den?'اختيار مدينة':'تفعيل الموقع')+'</button>';
+    el.innerHTML='<div class="ph"><span>'+(den?'إذن الموقع مرفوض — اختر مدينتك':'أوقات الصلاة: فعّل الموقع أو اختر مدينة')+'</span><button class="pe" id="pe">'+(den?'اختيار مدينة':'تفعيل الموقع')+'</button></div>';
     const b=el.querySelector('#pe');if(b)b.onclick=e=>{e.stopPropagation();if(den)openPray();else locate(true).then(ok=>{if(!ok)openPray()})};
     return}
   const t=PT.today,tz=PT.loc.tz;
-  el.innerHTML='<div class="pn" id="pn"></div><div class="pr">'+prayNames(t).map(c=>'<div data-k="'+c[0]+'"'+(c[0]==='sunrise'?' class="sr"':'')+'><small>'+c[1]+'</small><b>'+fmtT(t[c[0]],tz)+'</b></div>').join('')+'</div>';
+  el.innerHTML='<div class="ph"><span id="pn"></span><span id="pl"></span></div><div class="pr">'+prayNames(t).map(c=>'<div data-k="'+c[0]+'"'+(c[0]==='sunrise'?' class="sr"':'')+'><small>'+c[1]+'</small><b>'+fmtT(t[c[0]],tz)+'</b></div>').join('')+'</div><div class="pgb"><i id="pp"></i></div>';
   ptTick()}
 function ptTick(){
   if(!PT)return;
   if(PT.key!==ptKey()){ptRefresh();return}
   const now=Date.now(),ord=['fajr','dhuhr','asr','maghrib','isha'],nm=prayNames(PT.today);
-  let key=ord.find(k=>PT.today[k]>now),ms,has=!!key;
-  if(has)ms=PT.today[key];else{key='fajr';ms=PT.next.fajr}
+  let key=ord.find(k=>PT.today[k]>now),ms,prev;const has=!!key;
+  if(has){ms=PT.today[key];const i=ord.indexOf(key);prev=i>0?PT.today[ord[i-1]]:PT.today.isha-864e5}
+  else{key='fajr';ms=PT.next.fajr;prev=PT.today.isha}
   const name=nm.find(x=>x[0]===key)[1],s=Math.max(0,Math.round((ms-now)/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);
-  const pn=$('#pn');if(pn)pn.textContent='الصلاة القادمة: '+name+' — بعد '+h+':'+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+' · '+PT.loc.name;
+  const pn=$('#pn');if(pn)pn.textContent='القادمة: '+name+' · بعد '+h+':'+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  const pl=$('#pl');if(pl)pl.textContent=PT.loc.name;
+  const pp=$('#pp');if(pp)pp.style.width=Math.max(0,Math.min(100,(now-prev)/(ms-prev)*100)).toFixed(1)+'%';
   document.querySelectorAll('.pr div').forEach(d=>d.classList.toggle('nx',has&&d.dataset.k===key))}
 function toastMsg(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3500)}
 function locate(force){
