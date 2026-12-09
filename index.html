@@ -175,6 +175,12 @@ body.sc .up{opacity:1;pointer-events:auto}
 .rr.sub small{flex:1;text-align:end}
 .ph #pl.stale{color:#ffd479;opacity:1}
 #ls,#vs{white-space:pre-line}
+.aud{display:flex;align-items:center;gap:10px;margin:2px 0 10px;padding:8px 10px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.aud button{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--acc);color:var(--on);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.aud .ic{width:16px;height:16px;fill:currentColor}
+.aud .ab{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden;cursor:pointer}
+.aud .ab i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.aud small{flex:none;min-width:70px;text-align:end;color:var(--mut);font-size:.74rem;font-weight:600;font-variant-numeric:tabular-nums}
 @media(min-width:900px){.wrap,.hin{max-width:780px}.t{font-size:calc(var(--fs)*1.6rem)}.hm{font-size:3.6rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -197,6 +203,8 @@ body.sc .up{opacity:1;pointer-events:auto}
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" style="stroke-width:3.4"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
 </defs></svg>
 <div class="mini"><b id="mt"></b><span class="mc" id="mc"></span></div>
@@ -329,8 +337,12 @@ function parse(f,txt){
     if(/💯/u.test(b))n=100;
     else{const m=[...b.matchAll(CNT)];if(m.length){const l=m[m.length-1];n=l[0]==='🔟'?10:+l[1]}}
     const t=b.replace(CNT,'').replace(/^[\s\-–—]+/,'').replace(/[ \t]+\n/g,'\n').trim();
-    return{t,n:n||1};
-  }).filter(c=>c.t);
+    let au=null;
+    const t2=t.replace(/^[ \t]*\[(?:صوت|audio)\s*[:：]\s*(https?:\/\/[^\]\s]+)\][ \t]*$/gim,(m,u)=>{au=au||u;return''})
+      .replace(/^[ \t]*(https?:\/\/\S+?\.(?:mp3|m4a|aac|ogg|wav)(?:\?\S*)?)[ \t]*$/gim,(m,u)=>{au=au||u;return''})
+      .replace(/\n{3,}/g,'\n\n').trim();
+    return{t:t2,n:n||1,a:au};
+  }).reduce((o,c)=>{if(!c.t&&c.a){if(o.length&&!o[o.length-1].a)o[o.length-1].a=c.a}else if(c.t)o.push(c);return o},[]);
   return{title,slug:f.name.replace(/\.txt$/i,'').toLowerCase(),cards};
 }
 async function loadDoc(f){
@@ -361,7 +373,7 @@ function show(i){
   tbs[i]&&tbs[i].scrollIntoView({inline:'center',block:'nearest'});
   key='adhkar:'+dayKey()+':'+d.slug;st=S.get(key,[]);
   d.cards.forEach((c,k)=>{if(typeof st[k]!=='number'||st[k]>c.n)st[k]=c.n});
-  const box=$('#list');box.textContent='';els=[];
+  const box=$('#list');box.textContent='';els=[];AUL=[];
   d.cards.forEach((c,k)=>{
     const a=el('article','card'),hd=el('div','ch'),no=el('span','no',String(k+1)),cp=el('button','cpy'),
       p=el('p','t',c.t),ft=el('div','cf'),b=el('button','ctr');
@@ -375,7 +387,7 @@ function show(i){
       S.set(key,st);upd();prog()};
     upd();
     hd.append(no);if(c.n>1)hd.append(el('span','tg','×'+c.n));hd.append(el('span','sp'),cp);
-    ft.append(b);a.append(hd,p,ft);box.append(a);els.push(a);
+    ft.append(b);a.append(hd);if(c.a)a.append(mkAudio(c));a.append(p,ft);box.append(a);els.push(a);
   });
   prog();
 }
@@ -890,6 +902,29 @@ function openHub(){
   ov.classList.add('show');
   $('#h1').onclick=openPray;$('#h2').onclick=openRem;$('#h3').onclick=openSet;$('#h4').onclick=openBackup}
 
+let AU=null;try{AU=new Audio();AU.preload='none'}catch(e){}
+var AUL=[],AUurl='';
+function fmtS(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function mediaMeta(t){try{if('mediaSession' in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:t||'استماع',artist:'الأذكار'});navigator.mediaSession.setActionHandler('play',()=>AU.play());navigator.mediaSession.setActionHandler('pause',()=>AU.pause())}}catch(e){}}
+function auUI(o){const same=AUurl===o.url,pl=same&&AU&&!AU.paused;
+  o.b.innerHTML=ic(pl?'pause':'play');
+  o.fill.style.width=(same&&AU&&AU.duration?AU.currentTime/AU.duration*100:0)+'%';
+  o.tm.textContent=same&&AU?fmtS(AU.currentTime)+(AU.duration?' / '+fmtS(AU.duration):''):'استماع'}
+function mkAudio(c){
+  const w=el('div','aud'),b=el('button'),bar=el('div','ab'),fill=el('i'),tm=el('small');
+  b.type='button';b.setAttribute('aria-label','استماع');bar.append(fill);w.append(b,bar,tm);
+  const o={url:c.a,b,fill,tm};AUL.push(o);
+  b.onclick=()=>{
+    if(!AU)return;
+    if(AUurl!==c.a){AUurl=c.a;AU.src=c.a}
+    if(AU.paused){const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>{tm.textContent='تعذّر التشغيل'});mediaMeta(c.t.split('\n')[0])}else AU.pause();
+    AUL.forEach(auUI)};
+  bar.onclick=e=>{if(!AU||AUurl!==c.a||!AU.duration)return;const r=bar.getBoundingClientRect();AU.currentTime=Math.max(0,Math.min(1,(r.right-e.clientX)/r.width))*AU.duration};
+  auUI(o);return w}
+if(AU){
+  ['timeupdate','play','playing','pause','ended','loadedmetadata','durationchange'].forEach(ev=>AU.addEventListener(ev,()=>AUL.forEach(auUI)));
+  AU.addEventListener('waiting',()=>AUL.forEach(o=>{if(o.url===AUurl)o.tm.textContent='جارٍ التحميل…'}));
+  AU.addEventListener('error',()=>AUL.forEach(o=>{if(o.url===AUurl)o.tm.textContent='تعذّر التشغيل — تحقق من الاتصال'}))}
 visit();
 init();
 try{ptStart(true);$('#pry').onclick=openPray;setInterval(()=>{if(!document.hidden)ptStart()},900000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ptStart()});addEventListener('pageshow',()=>ptStart());addEventListener('focus',()=>ptStart())}catch(e){}
