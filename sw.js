@@ -1,4 +1,4 @@
-const V = 'adhkar-v2';
+const V = 'adhkar-v3';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -22,6 +22,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.hostname === 'api.github.com') return;
+  if (/\.(mp3|m4a|aac|ogg|wav)$/i.test(u.pathname)) return;
   const isFont = /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   const isRaw = u.hostname === 'raw.githubusercontent.com';
   if (!(u.origin === location.origin || isFont || isRaw)) return;
