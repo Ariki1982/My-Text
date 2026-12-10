@@ -180,6 +180,10 @@ body.sc .up{opacity:1;pointer-events:auto}
 .aud .ic{width:16px;height:16px;fill:currentColor}
 .aud .ab{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden;cursor:pointer}
 .aud .ab i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.aud .sv{width:34px;height:34px;background:transparent;color:var(--mut);border:1px solid var(--line)}
+.aud .sv.on{color:var(--acc);border-color:var(--acc)}
+.aud .sv span{font-size:.62rem;font-weight:800}
+.aud .sv .ic{width:15px;height:15px;fill:none}
 .aud small{flex:none;min-width:70px;text-align:end;color:var(--mut);font-size:.74rem;font-weight:600;font-variant-numeric:tabular-nums}
 @media(min-width:900px){.wrap,.hin{max-width:780px}.t{font-size:calc(var(--fs)*1.6rem)}.hm{font-size:3.6rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -338,8 +342,9 @@ function parse(f,txt){
     else{const m=[...b.matchAll(CNT)];if(m.length){const l=m[m.length-1];n=l[0]==='🔟'?10:+l[1]}}
     const t=b.replace(CNT,'').replace(/^[\s\-–—]+/,'').replace(/[ \t]+\n/g,'\n').trim();
     let au=null;
-    const t2=t.replace(/^[ \t]*\[(?:صوت|audio)\s*[:：]\s*(https?:\/\/[^\]\s]+)\][ \t]*$/gim,(m,u)=>{au=au||u;return''})
-      .replace(/^[ \t]*(https?:\/\/\S+?\.(?:mp3|m4a|aac|ogg|wav)(?:\?\S*)?)[ \t]*$/gim,(m,u)=>{au=au||u;return''})
+    const abs=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
+    const t2=t.replace(/^[ \t]*\[(?:صوت|audio)\s*[:：]\s*([^\]\s]+)\][ \t]*$/gim,(m,u)=>{au=au||abs(u);return''})
+      .replace(/^[ \t]*((?:https?:\/\/)?[^\s\[\]]+?\.(?:mp3|m4a|aac|ogg|wav)(?:\?\S*)?)[ \t]*$/gim,(m,u)=>{au=au||abs(u);return''})
       .replace(/\n{3,}/g,'\n\n').trim();
     return{t:t2,n:n||1,a:au};
   }).reduce((o,c)=>{if(!c.t&&c.a){if(o.length&&!o[o.length-1].a)o[o.length-1].a=c.a}else if(c.t)o.push(c);return o},[]);
@@ -540,7 +545,7 @@ $('#bl').onclick=openRem;
 setInterval(check,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1)),i=docs.findIndex(d=>d.slug===h);if(i>=0&&i!==cur)show(i)});
-const FB0={snd:true,vol:6,tone:'soft',vib:true,str:'m',every:true};
+const FB0={snd:true,vol:6,tone:'soft',vib:true,str:'m',every:true,aauto:true};
 function fbCfg(){return Object.assign({},FB0,S.get('adhkar:fb',{})||{})}
 let AC=null;
 function actx(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC}
@@ -589,11 +594,14 @@ function openSet(){
    +'<div class="rr"><label>مستوى الصوت</label><input type="range" min="1" max="10" step="1" data-k="vol" value="'+c.vol+'"></div>'
    +'<div class="rr"><label><input type="checkbox" data-k="vib"'+(c.vib?' checked':'')+'> الاهتزاز</label>'+sel('str',[['l','خفيف'],['m','متوسط'],['s','قوي']])+'</div>'
    +'<div class="rr"><label><input type="checkbox" data-k="every"'+(c.every?' checked':'')+'> عند كل ضغطة</label><small style="color:var(--mut)">وإلا عند الإتمام فقط</small></div>'
+   +'<div class="rr"><label><input type="checkbox" data-k="aauto"'+(c.aauto?' checked':'')+'> حفظ الصوت تلقائياً للاستماع دون إنترنت</label></div><div class="goal" id="asz"></div><button class="pbtn alt" id="acl">مسح الصوت المحفوظ</button>'
    +'<button class="pbtn" id="ft">تجربة الضغط</button><button class="pbtn" id="fd">تجربة إتمام ذكر</button><button class="pbtn" id="ff">تجربة ختم الأذكار</button>'
    +'<div class="goal" style="margin-top:14px">'+note+'</div></div>';
   ov.classList.add('show');
   const save=()=>{const o={};ov.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;o[k]=e.type==='checkbox'?e.checked:e.type==='range'?+e.value:e.value});S.set('adhkar:fb',o)};
   ov.querySelectorAll('[data-k]').forEach(e=>{e.onchange=save;e.oninput=save});
+  const asz=()=>{const t=Object.values(aMeta()).reduce((a,x)=>a+(x.size||0),0);$('#asz').textContent='الصوت المحفوظ على جهازك: '+(t/1048576).toFixed(1)+' ميغابايت'};asz();
+  ov.querySelector('#acl').onclick=async()=>{try{await caches.delete(ACN)}catch(e){}S.set('adhkar:aud',{});AUL.forEach(auUI);asz()};
   ov.querySelector('#ft').onclick=()=>{save();fb('tap',true)};
   ov.querySelector('#fd').onclick=()=>{save();fb('done')};
   ov.querySelector('#ff').onclick=()=>{save();fb('fin')};
@@ -846,7 +854,7 @@ function gatherBackup(){
   const o={app:'adhkar-viewer',v:1,ts:Date.now(),data:{}},cut=Date.now()-3*864e5;
   for(let i=0;i<localStorage.length;i++){
     const k=localStorage.key(i);if(!k||k.indexOf('adhkar:')!==0)continue;
-    if(/^adhkar:(txt:|list$|repo$|remfired$|pos$)/.test(k))continue;
+    if(/^adhkar:(txt:|list$|repo$|remfired$|pos$|aud$)/.test(k))continue;
     const m=k.match(/^adhkar:(\d{4})-(\d+)-(\d+):/);if(m&&new Date(+m[1],+m[2]-1,+m[3]).getTime()<cut)continue;
     o.data[k]=localStorage.getItem(k)}
   return o}
@@ -865,7 +873,7 @@ function applyBackup(txt){
   if(!o||o.app!=='adhkar-viewer'||!o.data||typeof o.data!=='object')return'هذا ليس ملف نسخة احتياطية لهذه الأداة';
   let n=0;
   Object.keys(o.data).forEach(k=>{
-    if(k.indexOf('adhkar:')!==0||k.length>80||/^adhkar:(txt:|list$|repo$|pos$|remfired$)/.test(k))return;
+    if(k.indexOf('adhkar:')!==0||k.length>80||/^adhkar:(txt:|list$|repo$|pos$|remfired$|aud$)/.test(k))return;
     const v=o.data[k];if(typeof v!=='string'||v.length>200000)return;
     try{JSON.parse(v);if(k==='adhkar:streak')mergeStreak(v);else localStorage.setItem(k,v);n++}catch(e){}});
   return n}
@@ -903,28 +911,72 @@ function openHub(){
   $('#h1').onclick=openPray;$('#h2').onclick=openRem;$('#h3').onclick=openSet;$('#h4').onclick=openBackup}
 
 let AU=null;try{AU=new Audio();AU.preload='none'}catch(e){}
-var AUL=[],AUurl='';
+var AUL=[],AUurl='',AUB='',ASAV={},APCT={};
+const ACN='adhkar-audio';
+function aMeta(){return S.get('adhkar:aud',{})||{}}
+function aSaved(u){return!!aMeta()[u]}
 function fmtS(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function mediaMeta(t){try{if('mediaSession' in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:t||'استماع',artist:'الأذكار'});navigator.mediaSession.setActionHandler('play',()=>AU.play());navigator.mediaSession.setActionHandler('pause',()=>AU.pause())}}catch(e){}}
-function auUI(o){const same=AUurl===o.url,pl=same&&AU&&!AU.paused;
+async function aCached(u){try{if(!window.caches)return null;const c=await caches.open(ACN);return(await c.match(u))||null}catch(e){return null}}
+function aSave(u){
+  if(ASAV[u])return ASAV[u];
+  ASAV[u]=(async()=>{
+    try{
+      if(!window.caches)return false;
+      const r=await fetch(u,{mode:'cors',cache:'no-store'});if(!r.ok)return false;
+      const len=+r.headers.get('content-length')||0,rd=r.body&&r.body.getReader?r.body.getReader():null;let parts=[],got=0,last=-1;
+      if(rd){for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;const p=len?Math.floor(got/len*100):0;if(p!==last){last=p;APCT[u]=len?got/len:0;AUL.forEach(auUI)}}}
+      else{const b=await r.blob();parts=[b];got=b.size}
+      const type=r.headers.get('content-type')||'audio/mpeg',blob=new Blob(parts,{type});
+      if(!blob.size)return false;
+      const c=await caches.open(ACN);await c.put(u,new Response(blob,{headers:{'Content-Type':type}}));
+      const m=aMeta();m[u]={size:blob.size,ts:Date.now()};S.set('adhkar:aud',m);
+      try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+      return true
+    }catch(e){return false}
+    finally{delete ASAV[u];delete APCT[u];AUL.forEach(auUI)}
+  })();
+  return ASAV[u]}
+async function aDel(u){try{const c=await caches.open(ACN);await c.delete(u)}catch(e){}const m=aMeta();delete m[u];S.set('adhkar:aud',m)}
+function auUI(o){
+  const u=o.url,same=AUurl===u,pl=same&&AU&&!AU.paused,saving=!!ASAV[u],sv=aSaved(u);
   o.b.innerHTML=ic(pl?'pause':'play');
   o.fill.style.width=(same&&AU&&AU.duration?AU.currentTime/AU.duration*100:0)+'%';
-  o.tm.textContent=same&&AU?fmtS(AU.currentTime)+(AU.duration?' / '+fmtS(AU.duration):''):'استماع'}
+  if(!o.msg)o.tm.textContent=same&&AU&&(AU.currentTime||AU.duration)?fmtS(AU.currentTime)+(AU.duration?' / '+fmtS(AU.duration):''):(sv?'محفوظ':'استماع');
+  o.sv.className='sv'+(sv?' on':'');
+  o.sv.innerHTML=saving?'<span>'+Math.round((APCT[u]||0)*100)+'%</span>':ic(sv?'check':'download');
+  o.sv.setAttribute('aria-label',sv?'محفوظ للاستماع دون إنترنت':'حفظ للاستماع دون إنترنت')}
 function mkAudio(c){
-  const w=el('div','aud'),b=el('button'),bar=el('div','ab'),fill=el('i'),tm=el('small');
-  b.type='button';b.setAttribute('aria-label','استماع');bar.append(fill);w.append(b,bar,tm);
-  const o={url:c.a,b,fill,tm};AUL.push(o);
-  b.onclick=()=>{
+  const w=el('div','aud'),b=el('button'),bar=el('div','ab'),fill=el('i'),tm=el('small'),sv=el('button');
+  b.type='button';sv.type='button';b.setAttribute('aria-label','استماع');bar.append(fill);w.append(b,bar,tm,sv);
+  const o={url:c.a,b,fill,tm,sv,msg:''};AUL.push(o);
+  const say=t=>{o.msg=t;tm.textContent=t;setTimeout(()=>{if(o.msg===t){o.msg='';auUI(o)}},4000)};
+  b.onclick=async()=>{
     if(!AU)return;
-    if(AUurl!==c.a){AUurl=c.a;AU.src=c.a}
-    if(AU.paused){const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>{tm.textContent='تعذّر التشغيل'});mediaMeta(c.t.split('\n')[0])}else AU.pause();
+    if(AUurl!==c.a){
+      AUurl=c.a;
+      let cached=null;
+      if(aSaved(c.a)){cached=await aCached(c.a);if(!cached){const m=aMeta();delete m[c.a];S.set('adhkar:aud',m)}}
+      if(AUurl!==c.a)return;
+      if(AUB){try{URL.revokeObjectURL(AUB)}catch(e){}AUB=''}
+      if(cached){try{AUB=URL.createObjectURL(await cached.blob());AU.src=AUB}catch(e){AU.src=c.a}}else AU.src=c.a;
+    }
+    if(AU.paused){
+      const pr=AU.play();if(pr&&pr.catch)pr.catch(()=>say(aSaved(c.a)?'تعذّر التشغيل':'غير محفوظ — يلزم اتصال'));
+      mediaMeta(c.t.split('\n')[0]);
+      if(!aSaved(c.a)&&fbCfg().aauto)aSave(c.a).then(ok=>{if(!ok&&!aSaved(c.a))say('تعذّر الحفظ للاستماع دون إنترنت')})
+    }else AU.pause();
     AUL.forEach(auUI)};
+  sv.onclick=()=>{
+    const u=c.a;if(ASAV[u])return;
+    if(aSaved(u)){if(confirm('حذف النسخة المحفوظة من هذا الصوت؟'))aDel(u).then(()=>AUL.forEach(auUI));return}
+    aSave(u).then(ok=>{if(!ok)say('تعذّر الحفظ: الخادم لا يسمح أو لا يوجد اتصال')});AUL.forEach(auUI)};
   bar.onclick=e=>{if(!AU||AUurl!==c.a||!AU.duration)return;const r=bar.getBoundingClientRect();AU.currentTime=Math.max(0,Math.min(1,(r.right-e.clientX)/r.width))*AU.duration};
   auUI(o);return w}
 if(AU){
   ['timeupdate','play','playing','pause','ended','loadedmetadata','durationchange'].forEach(ev=>AU.addEventListener(ev,()=>AUL.forEach(auUI)));
-  AU.addEventListener('waiting',()=>AUL.forEach(o=>{if(o.url===AUurl)o.tm.textContent='جارٍ التحميل…'}));
-  AU.addEventListener('error',()=>AUL.forEach(o=>{if(o.url===AUurl)o.tm.textContent='تعذّر التشغيل — تحقق من الاتصال'}))}
+  AU.addEventListener('waiting',()=>AUL.forEach(o=>{if(o.url===AUurl&&!o.msg)o.tm.textContent='جارٍ التحميل…'}));
+  AU.addEventListener('error',()=>AUL.forEach(o=>{if(o.url===AUurl){o.msg='تعذّر التشغيل — تحقق من الاتصال';o.tm.textContent=o.msg}}))}
 visit();
 init();
 try{ptStart(true);$('#pry').onclick=openPray;setInterval(()=>{if(!document.hidden)ptStart()},900000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ptStart()});addEventListener('pageshow',()=>ptStart());addEventListener('focus',()=>ptStart())}catch(e){}
