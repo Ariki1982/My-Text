@@ -180,6 +180,18 @@ body.sc .up{opacity:1;pointer-events:auto}
 .aud .ic{width:16px;height:16px;fill:currentColor}
 .aud .ab{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden;cursor:pointer}
 .aud .ab i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.nt{margin:2px 0 14px;padding:10px 14px;background:rgba(15,118,110,.07);border-right:3px solid var(--acc);border-radius:12px;font-family:Cairo,system-ui,sans-serif;font-size:calc(var(--fs)*.86rem);line-height:1.95;color:var(--ink);text-align:start}
+[data-theme=dark] .nt{background:rgba(45,212,191,.08)}
+.nt p{margin:0 0 6px;opacity:.9}
+.nt p:last-child{margin-bottom:0}
+.nt b{font-weight:800}
+.nt p[data-l="الفضل"] b,.nt p[data-l="الآية"] b,.nt p[data-l="الحديث"] b{color:var(--acc)}
+.nt p[data-l="المصدر"] b{color:#a8741a}
+[data-theme=dark] .nt p[data-l="المصدر"] b{color:#e0b25c}
+.nt p[data-l="الحكم"] b{color:#c2410c}
+[data-theme=dark] .nt p[data-l="الحكم"] b{color:#fb923c}
+.nt p[data-l^="فتوى"] b{color:#6d5bd0}
+[data-theme=dark] .nt p[data-l^="فتوى"] b{color:#a99bf5}
 .aud .sv{width:34px;height:34px;background:transparent;color:var(--mut);border:1px solid var(--line)}
 .aud .sv.on{color:var(--acc);border-color:var(--acc)}
 .aud .sv span{font-size:.62rem;font-weight:800}
@@ -346,7 +358,9 @@ function parse(f,txt){
     const t2=t.replace(/^[ \t]*\[(?:صوت|audio)\s*[:：]\s*([^\]\s]+)\][ \t]*$/gim,(m,u)=>{au=au||abs(u);return''})
       .replace(/^[ \t]*((?:https?:\/\/)?[^\s\[\]]+?\.(?:mp3|m4a|aac|ogg|wav)(?:\?\S*)?)[ \t]*$/gim,(m,u)=>{au=au||abs(u);return''})
       .replace(/\n{3,}/g,'\n\n').trim();
-    return{t:t2,n:n||1,a:au};
+    const main=[],nt=[];
+    t2.split('\n').forEach(l=>{const m=l.match(/^\s*>\s?(.*)$/);if(m){if(m[1].trim())nt.push(m[1].trim())}else main.push(l)});
+    return{t:main.join('\n').trim(),n:n||1,a:au,nt};
   }).reduce((o,c)=>{if(!c.t&&c.a){if(o.length&&!o[o.length-1].a)o[o.length-1].a=c.a}else if(c.t)o.push(c);return o},[]);
   return{title,slug:f.name.replace(/\.txt$/i,'').toLowerCase(),cards};
 }
@@ -383,7 +397,7 @@ function show(i){
     const a=el('article','card'),hd=el('div','ch'),no=el('span','no',String(k+1)),cp=el('button','cpy'),
       p=el('p','t',c.t),ft=el('div','cf'),b=el('button','ctr');
     cp.innerHTML=ic('copy');cp.setAttribute('aria-label','نسخ');
-    cp.onclick=async()=>{try{await navigator.clipboard.writeText(c.t);cp.innerHTML=ic('check');setTimeout(()=>{cp.innerHTML=ic('copy')},1500)}catch(e){}};
+    cp.onclick=async()=>{try{await navigator.clipboard.writeText(c.t+(c.nt&&c.nt.length?'\n\n'+c.nt.join('\n'):''));cp.innerHTML=ic('check');setTimeout(()=>{cp.innerHTML=ic('copy')},1500)}catch(e){}};
     b.setAttribute('aria-label','عدّ');
     const upd=()=>{const r=st[k],dn=r===0;a.classList.toggle('done',dn);b.style.setProperty('--p',Math.round((c.n-r)/c.n*100)+'%');b.innerHTML='<span class="in">'+(dn?ic('check'):r)+'</span>'};
     b.onclick=()=>{st[k]=st[k]===0?c.n:st[k]-1;
@@ -392,7 +406,7 @@ function show(i){
       S.set(key,st);upd();prog()};
     upd();
     hd.append(no);if(c.n>1)hd.append(el('span','tg','×'+c.n));hd.append(el('span','sp'),cp);
-    ft.append(b);a.append(hd);if(c.a)a.append(mkAudio(c));a.append(p,ft);box.append(a);els.push(a);
+    ft.append(b);a.append(hd);if(c.a)a.append(mkAudio(c));a.append(p);if(c.nt&&c.nt.length)a.append(mkNotes(c.nt));a.append(ft);box.append(a);els.push(a);
   });
   prog();
 }
@@ -946,6 +960,12 @@ function auUI(o){
   o.sv.className='sv'+(sv?' on':'');
   o.sv.innerHTML=saving?'<span>'+Math.round((APCT[u]||0)*100)+'%</span>':ic(sv?'check':'download');
   o.sv.setAttribute('aria-label',sv?'محفوظ للاستماع دون إنترنت':'حفظ للاستماع دون إنترنت')}
+function mkNotes(list){
+  const w=el('div','nt');
+  list.forEach(x=>{const p=el('p'),m=x.match(/^([^:：]{2,22})[:：]\s*([\s\S]*)$/);
+    if(m){p.dataset.l=m[1].trim();p.append(el('b',null,m[1].trim()+': '),document.createTextNode(m[2]))}else p.textContent=x;
+    w.append(p)});
+  return w}
 function mkAudio(c){
   const w=el('div','aud'),b=el('button'),bar=el('div','ab'),fill=el('i'),tm=el('small'),sv=el('button');
   b.type='button';sv.type='button';b.setAttribute('aria-label','استماع');bar.append(fill);w.append(b,bar,tm,sv);
